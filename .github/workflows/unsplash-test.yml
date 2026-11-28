@@ -1,0 +1,31 @@
+name: Unsplash Download Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download photo
+        run: |
+          mkdir -p output
+          curl --fail --location --retry 2 \
+            "https://images.unsplash.com/photo-1670612099715-168f86f27dbc?w=2400&q=90&fm=jpg" \
+            -o output/train.jpg
+
+      - name: Verify photo
+        run: |
+          file output/train.jpg
+          file --mime-type -b output/train.jpg | grep -qx 'image/jpeg'
+          ls -lh output/train.jpg
+
+      - name: Upload photo
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsplash-test
+          path: output/train.jpg
