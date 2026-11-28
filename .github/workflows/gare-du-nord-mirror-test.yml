@@ -1,0 +1,51 @@
+name: Gare du Nord photo mirror test
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+jobs:
+  download:
+    if: github.event.issue.title == 'Gare du Nord cover mirror test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download credited Unsplash photograph
+        run: |
+          mkdir -p output
+          python3 - <<'PY'
+          from urllib.request import urlopen, Request
+          from urllib.parse import urlsplit, urljoin
+          from html.parser import HTMLParser
+          import re, subprocess
+          base = 'https://groupe-ecologiste.paris'
+          name = 'moiz-k-malik-T_ZtAY7Yqbs-unsplash'
+          page = base + '/le-conseil-de-paris/voeu-relatif-au-projet-gare-du-nord-2024/'
+          candidates = []
+          try:
+              with urlopen(Request(page, headers={'User-Agent':'Mozilla/5.0'}), timeout=20) as res:
+                  html = res.read(6000000).decode('utf-8','replace')
+              for u in re.findall(r'https://groupe-ecologiste[.]paris/wp-content/uploads/[^"\s<>]+', html):
+                  if name.lower() in u.lower() and u.split('?')[0].endswith('.jpg'):
+                      candidates.append(u.replace('&amp;','&'))
+          except Exception as e:
+              print('Page fetch:', type(e).__name__)
+          candidates = [base+'/wp-content/uploads/2020/11/'+name+'-scaled.jpg',base+'/wp-content/uploads/2020/11/'+name+'.jpg'] + sorted(set(candidates), key=lambda x: ('elementor/thumbs' in x, len(x)))
+          for u in candidates:
+              if urlsplit(u).hostname != 'groupe-ecologiste.paris':
+                  continue
+              print('Trying',u)
+              r = subprocess.run(['curl','--fail','--silent','--show-error','--max-time','25','--max-filesize','25000000','-o','output/photo.jpg',u])
+              if r.returncode==0 and subprocess.check_output(['file','--mime-type','-b','output/photo.jpg']).strip()==b'image/jpeg':
+                  print(subprocess.check_output(['file','output/photo.jpg']).decode())
+                  with open('output/source.txt','w') as f:f.write(u)
+                  break
+          else:
+              raise SystemExit('Photo could not be downloaded')
+          PY
+      - name: Upload verified photo
+        uses: actions/upload-artifact@v4
+        with:
+          name: gare-du-nord-mirror
+          path: output/
+          retention-days: 7
