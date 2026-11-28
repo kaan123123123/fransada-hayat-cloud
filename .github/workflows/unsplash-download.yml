@@ -23,23 +23,28 @@ jobs:
           from urllib.parse import urlsplit
           u = os.environ.get('PHOTO_URL', '').strip()
           p = urlsplit(u)
-          if p.hostname == 'unsplash.com':
-              if p.scheme != 'https' or p.username or p.password or p.port not in (None, 443) or p.fragment or not re.fullmatch(r'/photos/[A-Za-z0-9_-]{11}/download', p.path):
-                  raise SystemExit('Invalid Unsplash photo download endpoint.')
-              class NoRedirect(HTTPRedirectHandler):
-                  def redirect_request(self, req, fp, code, msg, headers, newurl):
-                      return None
-              from urllib.error import HTTPError
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          from urllib.error import HTTPError
+          for _ in range(5):
+              p = urlsplit(u)
+              print('Checking host:', p.hostname, 'path:', p.path)
+              if any(c.isspace() for c in u) or p.scheme != 'https' or p.username or p.password or p.port not in (None, 443) or p.fragment:
+                  raise SystemExit('Unsafe URL')
+              if p.hostname == 'images.unsplash.com' and p.path.startswith('/photo-'):
+                  break
+              if p.hostname not in ('unsplash.com','www.unsplash.com','api.unsplash.com') or not re.fullmatch(r'/photos/[A-Za-z0-9_-]+/download(?:/)?', p.path):
+                  raise SystemExit('Unexpected Unsplash redirect')
               try:
                   build_opener(NoRedirect()).open(Request(u, headers={'User-Agent':'Mozilla/5.0'}), timeout=30)
-                  raise SystemExit('Expected image redirect.')
+                  raise SystemExit('Expected image redirect')
               except HTTPError as e:
                   if e.code not in (301,302,303,307,308):
                       raise
                   u = urljoin(u, e.headers['Location'])
-              p = urlsplit(u)
-          if any(c.isspace() for c in u) or p.scheme != 'https' or p.hostname != 'images.unsplash.com' or p.username or p.password or p.port not in (None, 443) or not p.path.startswith('/photo-') or p.fragment:
-              raise SystemExit('Only direct HTTPS Unsplash photo URLs are allowed.')
+          else:
+              raise SystemExit('Too many redirects')
           subprocess.run(['curl', '--fail', '--silent', '--show-error', '--retry', '2', '--max-time', '90', '--max-filesize', '25000000', '--proto', '=https', '--output', 'output/photo.jpg', u], check=True)
           PY
           file --mime-type -b output/photo.jpg | grep -qx 'image/jpeg'
