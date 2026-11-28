@@ -41,9 +41,10 @@ jobs:
                       return json.loads(r.read(3000000))
               except HTTPError as e:
                   raise SystemExit(f'Unsplash API returned HTTP {e.code}.') from None
-          params = {'query':query,'orientation':'portrait','per_page':15,'content_filter':'high'}
+          params = {'query':query,'per_page':30,'content_filter':'high'}
           result = api('https://api.unsplash.com/search/photos?'+urlencode(params))
           excluded = {'T_ZtAY7Yqbs','jXFMeIiyIKU'}
+          print('API search returned', len(result.get('results',[])), 'results.')
           candidates = [p for p in result.get('results',[]) if p.get('id') not in excluded and p.get('width',0)>=1080 and p.get('height',0)>=1350 and not p.get('premium',False) and not p.get('plus',False)]
           if not candidates:
               raise SystemExit('No matching high-resolution standard photos.')
@@ -54,7 +55,7 @@ jobs:
           if p.scheme != 'https' or p.hostname != 'images.unsplash.com' or p.username or p.password or p.port not in (None,443) or not p.path.startswith('/photo-'):
               raise SystemExit('Rejected unexpected image URL.')
           args = dict(parse_qsl(p.query))
-          args.update({'w':str(min(2400,photo['width'])),'q':'92','fm':'jpg','fit':'max'})
+          args.update({'w':str(min(photo['width'], max(2400, int(1450*photo['width']/photo['height'])+1))),'q':'92','fm':'jpg','fit':'max'})
           args.pop('auto',None)
           url = urlunsplit((p.scheme,p.netloc,p.path,urlencode(args),''))
           subprocess.run(['curl','--fail','--silent','--show-error','--retry','2','--max-time','90','--max-filesize','25000000','--proto','=https','--output','output/photo.jpg',url],check=True)
