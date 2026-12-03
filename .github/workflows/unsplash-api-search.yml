@@ -1,15 +1,20 @@
+
 name: Unsplash API Photo Search
 run-name: Unsplash API search #${{ github.event.issue.number }}
+
 on:
   issues:
     types: [opened]
+
 permissions:
   contents: read
+
 jobs:
   search:
     if: github.event.issue.title == 'Unsplash API search' && github.event.issue.author_association == 'OWNER'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+
     steps:
       - name: Search official API, track download and retrieve photo
         env:
@@ -22,112 +27,191 @@ jobs:
           from urllib.parse import urlsplit, urlencode, urlunsplit, parse_qsl
           from urllib.request import build_opener, HTTPRedirectHandler, Request
           from urllib.error import HTTPError
+
           key = os.environ.get('UNSPLASH_ACCESS_KEY', '').strip()
+
           if not key:
               raise SystemExit('UNSPLASH_ACCESS_KEY secret is missing.')
+
           query = os.environ.get('SEARCH_QUERY', '').strip()
+
           if not query or len(query) > 160 or '\n' in query or '\r' in query:
               raise SystemExit('Provide a single search phrase (1-160 characters).')
+
           class NoRedirect(HTTPRedirectHandler):
               def redirect_request(self, req, fp, code, msg, headers, newurl):
                   return None
+
           opener = build_opener(NoRedirect())
+
           def api(url):
               p = urlsplit(url)
+
               if p.scheme != 'https' or p.hostname != 'api.unsplash.com' or p.username or p.password or p.port not in (None, 443):
                   raise SystemExit('Rejected non-API URL.')
+
               try:
-                  with opener.open(Request(url, headers={'Authorization': 'Client-ID '+key, 'Accept-Version':'v1', 'User-Agent':'Fransada-Hayat-Content-Studio'}), timeout=30) as r:
+                  with opener.open(
+                      Request(
+                          url,
+                          headers={
+                              'Authorization': 'Client-ID ' + key,
+                              'Accept-Version': 'v1',
+                              'User-Agent': 'Fransada-Hayat-Content-Studio'
+                          }
+                      ),
+                      timeout=30
+                  ) as r:
                       return json.loads(r.read(3000000))
+
               except HTTPError as e:
                   raise SystemExit(f'Unsplash API returned HTTP {e.code}.') from None
-          
-excluded = {'T_ZtAY7Yqbs', 'jXFMeIiyIKU'}
 
-# Explicit alternative queries, separated by |
-queries = [q.strip() for q in query.split('|') if q.strip()]
+          excluded = {'T_ZtAY7Yqbs', 'jXFMeIiyIKU'}
 
-# Automatic fallback for a single long query
-if len(queries) == 1:
-    words = query.split()
+          original_query = query
 
-    if len(words) > 4:
-        queries.append(' '.join(words[:4]))
+          # Explicit alternative queries
+          queries = [q.strip() for q in query.split('|') if q.strip()]
 
-    if len(words) > 3:
-        queries.append(' '.join(words[:3]))
+          # Automatic fallback for long queries
+          if len(queries) == 1:
+              words = query.split()
 
-    if len(words) > 2:
-        queries.append(' '.join(words[:2]))
+              if len(words) > 4:
+                  queries.append(' '.join(words[:4]))
 
-# Remove duplicates and limit API requests
-queries = list(dict.fromkeys(queries))[:5]
+              if len(words) > 3:
+                  queries.append(' '.join(words[:3]))
 
-candidates = []
-successful_query = None
+              if len(words) > 2:
+                  queries.append(' '.join(words[:2]))
 
-for index, search_term in enumerate(queries, 1):
-    print(f'Attempt {index}/{len(queries)}: {search_term}')
+          # Remove duplicates and limit requests
+          queries = list(dict.fromkeys(queries))[:5]
 
-    params = {
-        'query': search_term,
-        'per_page': 30,
-        'content_filter': 'high'
-    }
+          candidates = []
+          successful_query = None
 
-    result = api(
-        'https://api.unsplash.com/search/photos?'
-        + urlencode(params)
-    )
+          for index, search_term in enumerate(queries, 1):
+              print(f'Attempt {index}/{len(queries)}: {search_term}')
 
-    results = result.get('results', [])
+              params = {
+                  'query': search_term,
+                  'per_page': 30,
+                  'content_filter': 'high'
+              }
 
-    print(f'API returned {len(results)} results.')
+              result = api(
+                  'https://api.unsplash.com/search/photos?'
+                  + urlencode(params)
+              )
 
-    candidates = [
-        p for p in results
-        if p.get('id') not in excluded
-        and p.get('width', 0) >= 1080
-        and p.get('height', 0) >= 1350
-        and not p.get('premium', False)
-        and not p.get('plus', False)
-    ]
+              results = result.get('results', [])
 
-    print(f'Eligible photos: {len(candidates)}')
+              print(f'API returned {len(results)} results.')
 
-    if candidates:
-        successful_query = search_term
-        print(f'Successful query: {successful_query}')
-        break
+              candidates = [
+                  p for p in results
+                  if p.get('id') not in excluded
+                  and p.get('width', 0) >= 1080
+                  and p.get('height', 0) >= 1350
+                  and not p.get('premium', False)
+                  and not p.get('plus', False)
+              ]
 
-    print('No suitable photo. Trying alternative query.')
+              print(f'Eligible photos: {len(candidates)}')
 
-if not candidates:
-    raise SystemExit(
-        'No suitable high-resolution photos after all attempts.'
-    )
+              if candidates:
+                  successful_query = search_term
+                  print(f'Successful query: {successful_query}')
+                  break
 
-photo = candidates[0]
-query = successful_query
+              print('No suitable photo. Trying alternative query.')
 
+          if not candidates:
+              raise SystemExit(
+                  'No suitable high-resolution photos after all attempts.'
+              )
+
+          photo = candidates[0]
+          query = successful_query
+
+          # Track download using official Unsplash API
           tracked = api(photo['links']['download_location'])
-          original = tracked.get('url','')
+          original = tracked.get('url', '')
           p = urlsplit(original)
-          if p.scheme != 'https' or p.hostname != 'images.unsplash.com' or p.username or p.password or p.port not in (None,443) or not p.path.startswith('/photo-'):
+
+          if p.scheme != 'https' or p.hostname != 'images.unsplash.com' or p.username or p.password or p.port not in (None, 443) or not p.path.startswith('/photo-'):
               raise SystemExit('Rejected unexpected image URL.')
+
           args = dict(parse_qsl(p.query))
-          args.update({'w':str(min(photo['width'], max(2400, int(1450*photo['width']/photo['height'])+1))),'q':'92','fm':'jpg','fit':'max'})
-          args.pop('auto',None)
-          url = urlunsplit((p.scheme,p.netloc,p.path,urlencode(args),''))
-          subprocess.run(['curl','--fail','--silent','--show-error','--retry','2','--max-time','90','--max-filesize','25000000','--proto','=https','--output','output/photo.jpg',url],check=True)
-          metadata = {'id':photo['id'],'query':query,'description':photo.get('description'),'alt_description':photo.get('alt_description'),'photographer':photo['user']['name'],'photographer_url':photo['user']['links']['html'],'photo_url':photo['links']['html'],'image_url':url,'source_width':photo['width'],'source_height':photo['height'],'download_tracked':True}
-          with open('output/metadata.json','w',encoding='utf-8') as f:
-              json.dump(metadata,f,ensure_ascii=False,indent=2)
-          print('API search and download tracking succeeded. Photo:', photo['id'], '| photographer:', photo['user']['name'])
+
+          args.update({
+              'w': str(min(
+                  photo['width'],
+                  max(
+                      2400,
+                      int(1450 * photo['width'] / photo['height']) + 1
+                  )
+              )),
+              'q': '92',
+              'fm': 'jpg',
+              'fit': 'max'
+          })
+
+          args.pop('auto', None)
+
+          url = urlunsplit((
+              p.scheme,
+              p.netloc,
+              p.path,
+              urlencode(args),
+              ''
+          ))
+
+          subprocess.run([
+              'curl',
+              '--fail',
+              '--silent',
+              '--show-error',
+              '--retry', '2',
+              '--max-time', '90',
+              '--max-filesize', '25000000',
+              '--proto', '=https',
+              '--output', 'output/photo.jpg',
+              url
+          ], check=True)
+
+          metadata = {
+              'id': photo['id'],
+              'original_query': original_query,
+              'query': successful_query,
+              'description': photo.get('description'),
+              'alt_description': photo.get('alt_description'),
+              'photographer': photo['user']['name'],
+              'photographer_url': photo['user']['links']['html'],
+              'photo_url': photo['links']['html'],
+              'image_url': url,
+              'source_width': photo['width'],
+              'source_height': photo['height'],
+              'download_tracked': True
+          }
+
+          with open('output/metadata.json', 'w', encoding='utf-8') as f:
+              json.dump(metadata, f, ensure_ascii=False, indent=2)
+
+          print(
+              'API search and download tracking succeeded.',
+              'Photo:', photo['id'],
+              '| Photographer:', photo['user']['name']
+          )
           PY
+
           file --mime-type -b output/photo.jpg | grep -qx 'image/jpeg'
           file output/photo.jpg
           ls -lh output/photo.jpg
+
       - name: Upload photo and attribution
         uses: actions/upload-artifact@v4
         with:
