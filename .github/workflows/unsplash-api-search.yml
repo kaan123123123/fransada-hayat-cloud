@@ -23,10 +23,10 @@ jobs:
         run: |
           mkdir -p output
           python3 - <<'PY'
-          import os, json, subprocess
+          import os, json, re, subprocess
           from urllib.parse import urlsplit, urlencode, urlunsplit, parse_qsl
           from urllib.request import build_opener, HTTPRedirectHandler, Request
-          from urllib.error import HTTPError
+          from urllib.error import HTTPError, URLError
 
           key = os.environ.get('UNSPLASH_ACCESS_KEY', '').strip()
 
@@ -44,11 +44,32 @@ jobs:
 
           opener = build_opener(NoRedirect())
 
-          def api(url):
-              p = urlsplit(url)
+          def parse_https_url(url, hostname):
+              if not isinstance(url, str) or not url:
+                  return None, 'missing URL'
+              if re.search(r'[\x00-\x20\x7f\\]', url):
+                  return None, 'invalid URL characters'
 
-              if p.scheme != 'https' or p.hostname != 'api.unsplash.com' or p.username or p.password or p.port not in (None, 443):
-                  raise SystemExit('Rejected non-API URL.')
+              try:
+                  parsed = urlsplit(url)
+              except ValueError:
+                  return None, 'malformed URL'
+
+              if parsed.scheme != 'https':
+                  return None, 'scheme'
+              if parsed.hostname != hostname:
+                  return None, 'hostname'
+              if parsed.username is not None or parsed.password is not None:
+                  return None, 'credentials'
+              if parsed.netloc.lower() not in (hostname, f'{hostname}:443'):
+                  return None, 'port'
+
+              return parsed, None
+
+          def api(url):
+              _, rejection = parse_https_url(url, 'api.unsplash.com')
+              if rejection:
+                  raise SystemExit(f'Rejected Unsplash API URL: {rejection}.')
 
               try:
                   with opener.open(
@@ -66,6 +87,10 @@ jobs:
 
               except HTTPError as e:
                   raise SystemExit(f'Unsplash API returned HTTP {e.code}.') from None
+              except (URLError, TimeoutError):
+                  raise SystemExit('Unsplash API connection failed or timed out.') from None
+              except (json.JSONDecodeError, UnicodeError):
+                  raise SystemExit('Unsplash API returned invalid JSON.') from None
 
           excluded = {'T_ZtAY7Yqbs', 'jXFMeIiyIKU'}
 
@@ -90,11 +115,11 @@ jobs:
           # Remove duplicates and limit requests
           queries = list(dict.fromkeys(queries))[:5]
 
-          candidates = []
-          successful_query = None
+          max_candidates_per_query = 5
+          photo = None
 
           for index, search_term in enumerate(queries, 1):
-              print(f'Attempt {index}/{len(queries)}: {search_term}')
+              print(f'Query attempt {index}/{len(queries)}.')
 
               params = {
                   'query': search_term,
@@ -113,7 +138,9 @@ jobs:
 
               candidates = [
                   p for p in results
-                  if p.get('id') not in excluded
+                  if isinstance(p.get('id'), str)
+                  and re.fullmatch(r'[A-Za-z0-9_-]{1,64}', p['id'])
+                  and p['id'] not in excluded
                   and p.get('width', 0) >= 1080
                   and p.get('height', 0) >= 1350
                   and not p.get('premium', False)
@@ -122,30 +149,37 @@ jobs:
 
               print(f'Eligible photos: {len(candidates)}')
 
-              if candidates:
+              for candidate in candidates[:max_candidates_per_query]:
+                  candidate_id = candidate['id']
+                  links = candidate.get('links')
+                  location = links.get('download_location') if isinstance(links, dict) else None
+                  endpoint, rejection = parse_https_url(location, 'api.unsplash.com')
+                  if endpoint is not None and endpoint.path != f'/photos/{candidate_id}/download':
+                      rejection = 'path'
+                  if rejection:
+                      print(f'Rejected download_location ({rejection}) for photo {candidate_id}.')
+                      continue
+
+                  tracked = api(location)
+                  image, rejection = parse_https_url(tracked.get('url'), 'images.unsplash.com')
+                  if image is not None and not image.path.startswith('/photo-'):
+                      rejection = 'path'
+                  if rejection:
+                      print(f'Rejected tracked image URL ({rejection}) for photo {candidate_id}.')
+                      continue
+
+                  photo = candidate
                   successful_query = search_term
-                  print(f'Successful query: {successful_query}')
+                  print(f'Selected photo {candidate_id} on query attempt {index}.')
                   break
 
-              print('No suitable photo. Trying alternative query.')
+              if photo is not None:
+                  break
 
-          if not candidates:
-              raise SystemExit(
-                  'No suitable high-resolution photos after all attempts.'
-              )
+          if photo is None:
+              raise SystemExit('No suitable high-resolution photo with a valid tracked image URL.')
 
-          photo = candidates[0]
-          query = successful_query
-
-          # Track download using official Unsplash API
-          tracked = api(photo['links']['download_location'])
-          original = tracked.get('url', '')
-          p = urlsplit(original)
-
-          if p.scheme != 'https' or p.hostname != 'images.unsplash.com' or p.username or p.password or p.port not in (None, 443) or not p.path.startswith('/photo-'):
-              raise SystemExit('Rejected unexpected image URL.')
-
-          args = dict(parse_qsl(p.query))
+          args = dict(parse_qsl(image.query))
 
           args.update({
               'w': str(min(
@@ -163,25 +197,28 @@ jobs:
           args.pop('auto', None)
 
           url = urlunsplit((
-              p.scheme,
-              p.netloc,
-              p.path,
+              image.scheme,
+              image.netloc,
+              image.path,
               urlencode(args),
               ''
           ))
 
-          subprocess.run([
+          download = subprocess.run([
               'curl',
+              '--disable',
               '--fail',
               '--silent',
-              '--show-error',
+              '--globoff',
               '--retry', '2',
               '--max-time', '90',
               '--max-filesize', '25000000',
               '--proto', '=https',
               '--output', 'output/photo.jpg',
               url
-          ], check=True)
+          ], stderr=subprocess.DEVNULL)
+          if download.returncode:
+              raise SystemExit(f'Image download failed (curl exit {download.returncode}).')
 
           metadata = {
               'id': photo['id'],
@@ -201,11 +238,7 @@ jobs:
           with open('output/metadata.json', 'w', encoding='utf-8') as f:
               json.dump(metadata, f, ensure_ascii=False, indent=2)
 
-          print(
-              'API search and download tracking succeeded.',
-              'Photo:', photo['id'],
-              '| Photographer:', photo['user']['name']
-          )
+          print(f'API search, download tracking and image download succeeded for photo {photo["id"]}.')
           PY
 
           file --mime-type -b output/photo.jpg | grep -qx 'image/jpeg'
