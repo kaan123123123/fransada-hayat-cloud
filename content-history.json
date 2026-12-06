@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "timezone": "Europe/Paris",
+  "coverage": "Erişilebilen sohbet, tam carousel dosyaları ve kullanıcı beyanı. Eksik tarihler ve bilinmeyen alanlar açık bırakılır. Teslim, içerik paketine/teslimine dair kanıtı ifade eder. Instagram’daki yayın durumu ayrı bir bilgidir.",
+  "repeat_window_days": 30,
+  "always_exclude": [
+    "home-insurance",
+    "train-discounts",
+    "apl",
+    "nov-11",
+    "nov-13",
+    "nov-17-strike"
+  ],
+  "families": {
+    "home-insurance": [
+      "ev sigortası",
+      "konut sigortası",
+      "kiracı sigortası",
+      "assurance habitation",
+      "multirisque habitation",
+      "sigorta belgesi",
+      "attestation d'assurance habitation",
+      "assurance logement",
+      "risques locatifs"
+    ],
+    "train-discounts": [
+      "tren indirimi",
+      "tren indirimleri",
+      "indirimli tren bileti",
+      "carte avantage jeune",
+      "genç tren kartı",
+      "tarif jeune sncf",
+      "indirimli sncf",
+      "tren biletine yüzde 30",
+      "sncf gençlik indirimi"
+    ],
+    "apl": [
+      "apl",
+      "aide personnalisée au logement",
+      "caf konut yardımı",
+      "caf kira desteği",
+      "caf kira yardımı",
+      "öğrenci konut yardımı",
+      "fransa kira yardımı",
+      "fransa kira desteği"
+    ],
+    "nov-11": [
+      "11 kasım",
+      "11 novembre",
+      "ateşkes günü",
+      "armistice de 1918",
+      "armistice du 11 novembre"
+    ],
+    "nov-13": [
+      "13 kasım",
+      "13 novembre",
+      "bataclan",
+      "attentats du treize novembre",
+      "paris saldırıları 2015"
+    ],
+    "nov-17-strike": [
+      "17 kasım grevi",
+      "17 kasım genel grevi",
+      "grève du 17 novembre",
+      "17 novembre grève générale",
+      "17 kasım genel grev"
+    ],
+    "bank-account": [
+      "banka hesabı açma",
+      "öğrenci banka hesabı",
+      "compte bancaire étudiant",
+      "ouvrir un compte bancaire",
+      "banka hesabı",
+      "compte courant étudiant"
+    ],
+    "bank-transfer-details": [
+      "rib iban sepa",
+      "iban sepa",
+      "sepa havalesi",
+      "virement sepa",
+      "rib belgesi"
+    ],
+    "crous-emergency-aid": [
+      "crous acil yardım",
+      "crous acil mali yardım",
+      "crous acil destek",
+      "aide ponctuelle",
+      "aide spécifique ponctuelle",
+      "crous aide d'urgence",
+      "crous acil burs"
+    ],
+    "rental-deposit": [
+      "depozito",
+      "dépôt de garantie",
+      "kiralık ev teminatı",
+      "kira depozitosu",
+      "depozito iadesi"
+    ],
+    "move-in-inventory": [
+      "état des lieux",
+      "état des lieux d'entrée",
+      "giriş tutanağı",
+      "ev teslim tutanağı",
+      "evi teslim alırken",
+      "kiralık ev hasar tespiti"
+    ],
+    "heating-bill": [
+      "ısınma faturası",
+      "ısıtma faturası",
+      "facture de chauffage",
+      "doğalgaz faturası",
+      "ısınma gideri"
+    ],
+    "university-library": [
+      "bu",
+      "üniversite kütüphanesi",
+      "bibliothèque universitaire",
+      "ubo kütüphanesi",
+      "kampüs kütüphanesi",
+      "bu kütüphanesi"
+    ],
+    "card-fraud": [
+      "kart dolandırıcılığı",
+      "kart sahtekarlığı",
+      "kartta şüpheli işlem",
+      "izinsiz kart işlemi",
+      "fraude à la carte bancaire",
+      "paiement carte frauduleux",
+      "perceval"
+    ],
+    "campus-france-applications": [
+      "campus france başvurusu",
+      "campus france başvuru",
+      "études en france başvuru",
+      "études en france candidature"
+    ],
+    "residence-permit-renewal": [
+      "titre de séjour yenileme",
+      "renouvellement du titre de séjour",
+      "oturum izni yenileme",
+      "oturma izni yenileme"
+    ],
+    "carte-vitale": [
+      "carte vitale",
+      "sécurité sociale",
+      "assurance maladie",
+      "sağlık sigortasına kayıt",
+      "ameli kaydı"
+    ],
+    "french-winter-vocabulary": [
+      "ça caille",
+      "kış fransızcası",
+      "fransızca kış ifadeleri",
+      "temps de chien"
+    ],
+    "cezanne": [
+      "cézanne",
+      "paul cezanne"
+    ],
+    "french-grading": [
+      "20 üzerinden 10",
+      "20 üzerinden not sistemi",
+      "fransız not sistemi",
+      "notation sur vingt"
+    ],
+    "internship-pay": [
+      "staj ücreti",
+      "stajda ücret",
+      "staj maaşı",
+      "gratification de stage",
+      "stage rémunéré"
+    ],
+    "weekly-france-news": [
+      "fransa'da bu hafta",
+      "bu hafta cebini ilgilendiren",
+      "bu haftanın haberleri",
+      "haftanın gündemi",
+      "haftalık haber özeti",
+      "actu de la semaine"
+    ]
+  },
+  "entries": [
+    {
+      "id": "2026-11-11-armistice",
+      "date": "2026-11-11",
+      "slot": null,
+      "status": "teslim",
+      "topic": "11 Kasım Ateşkes Günü",
+      "families": [
+        "nov-11"
+      ],
+      "evidence": "Kullanıcının paylaştığı tam carousel; tarih kapakta."
+    },
+    {
+      "id": "2026-11-12-apl",
+      "date": "2026-11-12",
+      "slot": null,
+      "status": "teslim",
+      "topic": "AB dışı öğrenciler için APL kuralı",
+      "families": [
+        "apl"
+      ],
+      "evidence": "Kullanıcının paylaştığı tam carousel; tarih kapakta."
+    },
+    {
+      "id": "2026-11-14-strike",
+      "date": "2026-11-14",
+      "slot": null,
+      "status": "teslim",
+      "topic": "17 Kasım genel grevi ve öğrenci hazırlığı",
+      "families": [
+        "nov-17-strike"
+      ],
+      "evidence": "Kullanıcının paylaştığı tam carousel; kapak tarihi 14 Kasım, grev tarihi 17 Kasım.",
+      "event_date": "2026-11-17"
+    },
+    {
+      "id": "2026-11-15-campus-france",
+      "date": "2026-11-15",
+      "slot": "sabah",
+      "status": null,
+      "topic": "Campus France başvurusu: son 30 gün",
+      "families": [
+        "campus-france-applications"
+      ],
+      "evidence": "Kullanıcı aynı günün sabah konusunu açıkça bildirdi; teslim veya onay durumu belirsiz."
+    },
+    {
+      "id": "2026-11-15-housing",
+      "date": "2026-11-15",
+      "slot": "ikinci",
+      "status": "teslim",
+      "topic": "Evi teslim alırken giriş tutanağı ve depozito",
+      "families": [
+        "move-in-inventory",
+        "rental-deposit"
+      ],
+      "evidence": "Tarih ve konu indirilen tam ikinci gönderi paketinde; kullanıcı o gün bulut görevinin çalıştığını bildirdi."
+    },
+    {
+      "id": "2026-11-16-permit",
+      "date": "2026-11-16",
+      "slot": null,
+      "status": "teslim",
+      "topic": "Titre de séjour yenileme takvimi",
+      "families": [
+        "residence-permit-renewal"
+      ],
+      "evidence": "İndirilen tam carousel; tarih kapakta."
+    },
+    {
+      "id": "2026-11-17-bank-details",
+      "date": "2026-11-17",
+      "slot": null,
+      "status": "teslim",
+      "topic": "RIB, IBAN ve SEPA",
+      "families": [
+        "bank-transfer-details"
+      ],
+      "evidence": "İndirilen tam carousel; tarih kapakta."
+    },
+    {
+      "id": "2026-11-17-health",
+      "date": "2026-11-17",
+      "slot": null,
+      "status": "teslim",
+      "topic": "Sécurité sociale ve Carte Vitale",
+      "families": [
+        "carte-vitale"
+      ],
+      "evidence": "İndirilen tam carousel; tarih kapakta."
+    },
+    {
+      "id": "2026-11-17-evening-review",
+      "date": "2026-11-17",
+      "slot": "akşam",
+      "status": "teslim",
+      "topic": "Fransa'da bu hafta: enflasyon, gaz zammı ve yabancı öğrenciler",
+      "families": [
+        "weekly-france-news"
+      ],
+      "evidence": "İndirilen tam akşam carousel’i; tarih ve seri kapakta.",
+      "format": "weekly-news"
+    },
+    {
+      "id": "2026-11-18-evening-cezanne",
+      "date": "2026-11-18",
+      "slot": "akşam",
+      "status": "teslim",
+      "topic": "Cézanne ve biz",
+      "families": [
+        "cezanne"
+      ],
+      "evidence": "İndirilen tam akşam carousel’i; tarih ve seri kapakta."
+    },
+    {
+      "id": "2026-11-28-train-discounts",
+      "date": "2026-11-28",
+      "slot": "ikinci",
+      "status": "teslim",
+      "topic": "Carte Avantage Jeune ile tren indirimi",
+      "families": [
+        "train-discounts"
+      ],
+      "evidence": "Konu indirilen paketin kapağında; ikinci gönderi sohbetinde güncellenmiş ZIP teslimi var."
+    },
+    {
+      "id": "2026-11-29-bank",
+      "date": "2026-11-29",
+      "slot": "ikinci",
+      "status": "taslak",
+      "topic": "Öğrenci banka hesabı açma",
+      "families": [
+        "bank-account"
+      ],
+      "evidence": "Kullanıcının verdiği taslak listesi."
+    },
+    {
+      "id": "2026-11-30-crous",
+      "date": "2026-11-30",
+      "slot": "ikinci",
+      "status": "taslak",
+      "topic": "CROUS acil yardım",
+      "families": [
+        "crous-emergency-aid"
+      ],
+      "evidence": "Kullanıcının verdiği taslak listesi ve görsel stil referansı."
+    },
+    {
+      "id": "2026-11-30-evening-winter",
+      "date": "2026-11-30",
+      "slot": "akşam",
+      "status": "teslim",
+      "topic": "Kış Fransızcası: Ça caille !",
+      "families": [
+        "french-winter-vocabulary"
+      ],
+      "evidence": "İndirilen tam akşam carousel’i; tarih ve seri kapakta."
+    },
+    {
+      "id": "2026-12-01-deposit",
+      "date": "2026-12-01",
+      "slot": "ikinci",
+      "status": "taslak",
+      "topic": "Kira depozitosu",
+      "families": [
+        "rental-deposit"
+      ],
+      "evidence": "Kullanıcının verdiği taslak listesi."
+    },
+    {
+      "id": "2026-12-02-heating",
+      "date": "2026-12-02",
+      "slot": "ikinci",
+      "status": "taslak",
+      "topic": "Isınma faturası",
+      "families": [
+        "heating-bill"
+      ],
+      "evidence": "Kullanıcının verdiği taslak listesi."
+    },
+    {
+      "id": "2026-12-02-grading",
+      "date": "2026-12-02",
+      "slot": null,
+      "status": "teslim",
+      "topic": "20 üzerinden 10: Fransız not sistemi",
+      "families": [
+        "french-grading"
+      ],
+      "evidence": "İndirilen tam carousel; tarih kapakta."
+    },
+    {
+      "id": "2026-12-03-bu",
+      "date": "2026-12-03",
+      "slot": "ikinci",
+      "status": "taslak",
+      "topic": "BU ve üniversite kütüphanesi",
+      "families": [
+        "university-library"
+      ],
+      "evidence": "Kullanıcının verdiği taslak listesi; yerel ZIP mevcut."
+    },
+    {
+      "id": "2026-12-03-stage",
+      "date": "2026-12-03",
+      "slot": null,
+      "status": "teslim",
+      "topic": "Staj ücreti ve hakları",
+      "families": [
+        "internship-pay"
+      ],
+      "evidence": "İndirilen tam carousel; tarih kapakta."
+    },
+    {
+      "id": "2026-12-04-inventory",
+      "date": "2026-12-04",
+      "slot": "ikinci",
+      "status": "taslak",
+      "topic": "Giriş état des lieux",
+      "families": [
+        "move-in-inventory"
+      ],
+      "evidence": "Kullanıcının verdiği taslak listesi."
+    },
+    {
+      "id": "2026-12-05-fraud",
+      "date": "2026-12-05",
+      "slot": "ikinci",
+      "status": "taslak",
+      "topic": "Kart dolandırıcılığı",
+      "families": [
+        "card-fraud"
+      ],
+      "evidence": "Kullanıcının verdiği taslak listesi."
+    },
+    {
+      "id": "2026-12-06-insurance",
+      "date": "2026-12-06",
+      "slot": "ikinci",
+      "status": "taslak",
+      "topic": "Ev sigortası tekrarı",
+      "families": [
+        "home-insurance"
+      ],
+      "evidence": "Kullanıcının verdiği taslak listesi; yerel ZIP mevcut."
+    }
+  ],
+  "delivery_reservations": {}
+}
