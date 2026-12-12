@@ -177,6 +177,17 @@
       "haftanın gündemi",
       "haftalık haber özeti",
       "actu de la semaine"
+    ],
+    "parcoursup-program-map": [
+      "Parcoursup program haritası",
+      "carte des formations Parcoursup",
+      "Parcoursup 2027 program karşılaştırma",
+      "Parcoursup formation araştırma"
+    ],
+    "paris-agreement": [
+      "Paris Antlaşması",
+      "Paris Anlaşması",
+      "Accord de Paris"
     ]
   },
   "entries": [
@@ -424,7 +435,26 @@
         "home-insurance"
       ],
       "evidence": "Kullanıcının verdiği taslak listesi; yerel ZIP mevcut."
+    },
+    {
+      "id": "2026-12-12-morning-2026-12-12-issue18-run48970772209",
+      "date": "2026-12-12",
+      "slot": "sabah",
+      "status": null,
+      "topic": "Paris Antlaşması",
+      "families": [
+        "paris-agreement"
+      ],
+      "evidence": "12 Aralık sabah konusu kullanıcı tarafından aynı gün açıkça bildirildi."
     }
   ],
-  "delivery_reservations": {}
+  "delivery_reservations": {
+    "2026-12-12": {
+      "token": "2026-12-12-issue18-run48970772209",
+      "topic": "Parcoursup 2027: 17 Aralık'ta açılan program haritası ve programları karşılaştırma",
+      "families": [
+        "parcoursup-program-map"
+      ]
+    }
+  }
 }
