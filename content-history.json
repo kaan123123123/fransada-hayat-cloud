@@ -188,6 +188,14 @@
       "Paris Antlaşması",
       "Paris Anlaşması",
       "Accord de Paris"
+    ],
+    "consumer-conformity-guarantee": [
+      "yasal uygunluk garantisi",
+      "garantie légale de conformité",
+      "bozuk çıkan ürün",
+      "ayıplı mal",
+      "ücretsiz onarım ve değişim",
+      "para iadesi"
     ]
   },
   "entries": [
@@ -446,6 +454,17 @@
         "paris-agreement"
       ],
       "evidence": "12 Aralık sabah konusu kullanıcı tarafından aynı gün açıkça bildirildi."
+    },
+    {
+      "id": "2026-12-21-morning-bank-refusal",
+      "date": "2026-12-21",
+      "slot": "sabah",
+      "status": null,
+      "topic": "Banka hesabı açılışın reddedilirse?",
+      "families": [
+        "bank-account"
+      ],
+      "evidence": "21 Aralık sabah konusu kullanıcı tarafından aynı gün açıkça bildirildi."
     }
   ],
   "delivery_reservations": {
@@ -454,6 +473,13 @@
       "topic": "Parcoursup 2027: 17 Aralık'ta açılan program haritası ve programları karşılaştırma",
       "families": [
         "parcoursup-program-map"
+      ]
+    },
+    "2026-12-21": {
+      "token": "2026-12-21-issue20-run50795958893",
+      "topic": "Fransa’da aldığın ürün bozuk çıkarsa: yasal uygunluk garantisi",
+      "families": [
+        "consumer-conformity-guarantee"
       ]
     }
   }
