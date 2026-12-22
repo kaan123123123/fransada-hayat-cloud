@@ -196,6 +196,15 @@
       "ayıplı mal",
       "ücretsiz onarım ve değişim",
       "para iadesi"
+    ],
+    "sante-psy-etudiant": [
+      "Santé Psy Étudiant",
+      "öğrencilere ücretsiz psikolojik destek",
+      "ücretsiz psikolog seansı"
+    ],
+    "jan-2027-prices": [
+      "1 Ocak 2027 zamları",
+      "hausses des tarifs janvier 2027"
     ]
   },
   "entries": [
@@ -465,6 +474,28 @@
         "bank-account"
       ],
       "evidence": "21 Aralık sabah konusu kullanıcı tarafından aynı gün açıkça bildirildi."
+    },
+    {
+      "id": "2026-12-21-issue20-run50795958893",
+      "date": "2026-12-21",
+      "slot": "ikinci",
+      "status": "teslim",
+      "topic": "Fransa’da aldığın ürün bozuk çıkarsa: yasal uygunluk garantisi",
+      "families": [
+        "consumer-conformity-guarantee"
+      ],
+      "evidence": "21 Aralık sohbetinde 7 PNG ve fransada_hayat_2026_12_21.zip teslim edildi. Dosyaların kayıtları mevcut."
+    },
+    {
+      "id": "2026-12-22-morning-prices",
+      "date": "2026-12-22",
+      "slot": "sabah",
+      "status": null,
+      "topic": "1 Ocak’ta ne zamlanıyor?",
+      "families": [
+        "jan-2027-prices"
+      ],
+      "evidence": "Kullanıcının aynı gün belirttiği konu."
     }
   ],
   "delivery_reservations": {
@@ -475,11 +506,11 @@
         "parcoursup-program-map"
       ]
     },
-    "2026-12-21": {
-      "token": "2026-12-21-issue20-run50795958893",
-      "topic": "Fransa’da aldığın ürün bozuk çıkarsa: yasal uygunluk garantisi",
+    "2026-12-22": {
+      "token": "2026-12-22-issue21-run51051696835",
+      "topic": "Fransa’da 12 ücretsiz psikolog seansı – Santé Psy Étudiant",
       "families": [
-        "consumer-conformity-guarantee"
+        "sante-psy-etudiant"
       ]
     }
   }
