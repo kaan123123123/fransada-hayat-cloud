@@ -205,6 +205,12 @@
     "jan-2027-prices": [
       "1 Ocak 2027 zamları",
       "hausses des tarifs janvier 2027"
+    ],
+    "delayed-baggage": [
+      "valiz gelmedi",
+      "geciken bagaj",
+      "bagage retardé",
+      "kayıp bagaj"
     ]
   },
   "entries": [
@@ -496,6 +502,28 @@
         "jan-2027-prices"
       ],
       "evidence": "Kullanıcının aynı gün belirttiği konu."
+    },
+    {
+      "id": "2026-12-22-issue21-run51051696835",
+      "date": "2026-12-22",
+      "slot": "ikinci",
+      "status": "teslim",
+      "topic": "Fransa’da 12 ücretsiz psikolog seansı – Santé Psy Étudiant",
+      "families": [
+        "sante-psy-etudiant"
+      ],
+      "evidence": "22 Aralık sohbetinde 7 PNG ve fransada_hayat_2026_12_22.zip teslim edildi. Dosya kayıtları mevcut."
+    },
+    {
+      "id": "2026-12-31-morning-campus",
+      "date": "2026-12-31",
+      "slot": "sabah",
+      "status": null,
+      "topic": "Campus France başvuru tarihlerinin 15 Ocak’a uzatılması",
+      "families": [
+        "campus-france-applications"
+      ],
+      "evidence": "Kullanıcının 31 Aralık sabah konusu beyanı."
     }
   ],
   "delivery_reservations": {
@@ -506,11 +534,11 @@
         "parcoursup-program-map"
       ]
     },
-    "2026-12-22": {
-      "token": "2026-12-22-issue21-run51051696835",
-      "topic": "Fransa’da 12 ücretsiz psikolog seansı – Santé Psy Étudiant",
+    "2026-12-31": {
+      "token": "2026-12-31-issue22-run52961311501",
+      "topic": "Uçaktan indin, valizin gelmedi. Geciken bagaj bildirimi ve masraf iadesi",
       "families": [
-        "sante-psy-etudiant"
+        "delayed-baggage"
       ]
     }
   }
